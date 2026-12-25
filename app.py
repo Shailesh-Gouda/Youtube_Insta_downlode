@@ -68,10 +68,22 @@ def _format_ytdlp_error(exc: Exception) -> str:
     message = str(exc)
     lowered = message.lower()
     if "sign in to confirm" in lowered and "bot" in lowered:
+        if not COOKIE_FILE:
+            return (
+                "YouTube requires authentication for this request, but no cookie "
+                "file is configured. Add a private Netscape-format cookies.txt "
+                "file to the server and set YTDLP_COOKIE_FILE to its path."
+            )
+        if not Path(COOKIE_FILE).is_file():
+            return (
+                "YouTube requires authentication, but the cookie file configured "
+                "by YTDLP_COOKIE_FILE is missing on the server. Add the Render "
+                "Secret File at that exact path, then redeploy."
+            )
         return (
-            "YouTube requires authentication for this request. Configure "
-            "YTDLP_COOKIE_FILE to point to a valid Netscape-format cookies.txt "
-            "file on the server, then restart the service. Keep the cookie file private."
+            "The configured cookie file was found, but YouTube rejected its "
+            "authentication. Export a fresh Netscape-format cookies.txt file "
+            "from a signed-in browser and replace the private Render Secret File."
         )
     return message
 
@@ -403,6 +415,7 @@ def api_health():
             "ffmpeg_on_path": bool(_system_ffmpeg_location()),
             "imageio_ffmpeg_installed": imageio_installed,
             "cookie_file_set": bool(COOKIE_FILE),
+            "cookie_file_exists": bool(COOKIE_FILE and Path(COOKIE_FILE).is_file()),
         }
     )
 

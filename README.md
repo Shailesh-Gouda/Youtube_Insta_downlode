@@ -46,17 +46,17 @@ available to Render.
 
 YouTube may require a signed-in browser session for requests from a hosted
 server. Export your own YouTube browser cookies in Netscape `cookies.txt`
-format. In Render, open the service's **Environment** page, add the file under
-**Secret Files** with the filename `youtube-cookies.txt`, then add this
-environment variable:
+format. The Blueprint already sets `YTDLP_COOKIE_FILE` to
+`/etc/secrets/youtube-cookies.txt`. In Render, open the service's **Environment**
+page and add your cookie file under **Secret Files** with the filename
+`youtube-cookies.txt`; paste the exported file contents into the Secret File.
+Render makes it available at `/etc/secrets/youtube-cookies.txt`.
 
-```text
-YTDLP_COOKIE_FILE=/etc/secrets/youtube-cookies.txt
-```
-
-Save the changes and redeploy. The cookie file must be valid and current; if
-YouTube rejects it, export it again from a browser where you are signed in.
-Cookies grant access to your account, so never commit the file or share it.
+Save the changes and redeploy. The cookie file must be valid and current. The
+health endpoint reports whether the configured file exists without exposing its
+contents. If YouTube rejects it, export a fresh file from a browser where you
+are signed in. Cookies grant access to your account, so never commit the file
+or share it.
 
 ## Notes
 

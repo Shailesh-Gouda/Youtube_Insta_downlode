@@ -64,6 +64,18 @@ def _safe_request_json() -> dict:
     return payload if isinstance(payload, dict) else {}
 
 
+def _format_ytdlp_error(exc: Exception) -> str:
+    message = str(exc)
+    lowered = message.lower()
+    if "sign in to confirm" in lowered and "bot" in lowered:
+        return (
+            "YouTube requires authentication for this request. Configure "
+            "YTDLP_COOKIE_FILE to point to a valid Netscape-format cookies.txt "
+            "file on the server, then restart the service. Keep the cookie file private."
+        )
+    return message
+
+
 def _validate_url(raw_url: str) -> str:
     url = (raw_url or "").strip()
     if not url or not _URL_RE.match(url):
@@ -243,7 +255,7 @@ def _download_worker(job_id: str, url: str, kind: str, quality: str) -> None:
             progress={"percent": 100.0},
         )
     except Exception as exc:
-        _job_set(job_id, state="error", error=str(exc))
+        _job_set(job_id, state="error", error=_format_ytdlp_error(exc))
 
 
 def _cleanup_loop() -> None:
@@ -304,7 +316,7 @@ def api_info():
             }
         )
     except Exception as exc:
-        return jsonify({"ok": False, "error": str(exc)}), 500
+        return jsonify({"ok": False, "error": _format_ytdlp_error(exc)}), 500
 
 
 @app.post("/api/start")

@@ -42,11 +42,27 @@ as the start command. Set `YTDLP_COOKIE_FILE` only if you have a cookie file
 available inside the service; a local file path on your computer won't be
 available to Render.
 
+### YouTube sign-in or bot check
+
+YouTube may require a signed-in browser session for requests from a hosted
+server. Export your own YouTube browser cookies in Netscape `cookies.txt`
+format. In Render, open the service's **Environment** page, add the file under
+**Secret Files** with the filename `youtube-cookies.txt`, then add this
+environment variable:
+
+```text
+YTDLP_COOKIE_FILE=/etc/secrets/youtube-cookies.txt
+```
+
+Save the changes and redeploy. The cookie file must be valid and current; if
+YouTube rejects it, export it again from a browser where you are signed in.
+Cookies grant access to your account, so never commit the file or share it.
+
 ## Notes
 
 - For best-quality video (separate streams) and MP3 extraction, `ffmpeg` is required.
   - If you don't want to install ffmpeg system-wide, this project can also use `imageio-ffmpeg` (included in `requirements.txt`) as a fallback provider.
-- Some Instagram links may require cookies (for logged-in content):
+- Some Instagram or YouTube links may require cookies (for logged-in content):
   - Export cookies to a `cookies.txt` file (Netscape format)
   - Set: `YTDLP_COOKIE_FILE=/path/to/cookies.txt`
 - Downloads are stored temporarily under `./downloads/` and cleaned up automatically after `JOB_TTL_SECONDS` (default: 1 hour).

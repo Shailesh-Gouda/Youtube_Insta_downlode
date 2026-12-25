@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Video Downloader</title>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&family=Sora:wght@700&display=swap" rel="stylesheet" />
+    <script src="/static/theme.js"></script>
+    <link rel="stylesheet" href="/static/style.css" />
+  </head>
+  <body>
+    <header>
+      <div class="brand"><span aria-hidden="true">▶</span>Video<b>Downloader</b></div>
+      <button type="button" class="theme" aria-label="Change theme"></button>
+    </header>
+
+    <main class="wrap">
+      <h1>Paste a link. Keep the video.</h1>
+
+      <div class="find">
+        <input id="url" type="url" placeholder="YouTube or Instagram link" aria-label="Video link" autocomplete="off" />
+        <button id="btnInfo" class="main" type="button">Find video</button>
+      </div>
+
+      <div id="status" class="status hidden" role="status" aria-live="polite">
+        <div class="bar"><div id="barFill" class="barFill"></div></div>
+        <div id="statusText" class="muted">Idle</div>
+      </div>
+
+      <div id="info" class="info hidden" aria-live="polite">
+        <img id="thumb" class="thumb" alt="" />
+        <h2 id="title"></h2>
+        <p id="meta" class="muted"></p>
+        <a id="openLink" href="#" target="_blank" rel="noreferrer">Open source page</a>
+      </div>
+
+      <div class="row">
+        <select id="quality" aria-label="Quality">
+          <option value="best">Best available</option>
+          <option value="1080">Up to 1080p</option>
+          <option value="720">Up to 720p</option>
+          <option value="480">Up to 480p</option>
+        </select>
+        <button id="btnVideo" class="main" type="button">Download MP4</button>
+        <button id="btnAudio" class="pill" type="button">Download MP3</button>
+      </div>
+
+      <p class="muted note">Download only content you own or have permission to use.</p>
+    </main>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>
